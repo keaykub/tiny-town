@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,"><title>Tiny Town · คืนวิกฤตภูเก็ต</title>
+<style>
+html,body{height:100%}*{box-sizing:border-box}body{margin:0;overflow:hidden;color:#fff9ec;background:radial-gradient(ellipse at 47% 38%,#17405a,#071929 60%,#030b15);font:14px "Leelawadee UI",Tahoma,sans-serif;user-select:none}
+canvas{position:fixed;inset:0;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+header,aside,footer,nav,#info,#show{position:fixed;z-index:2}
+header{opacity:.92;text-shadow:0 1px 14px #051523;top:5vh;left:4vw;pointer-events:none}small{color:#f4c68a;font:bold 11px Arial;letter-spacing:4px}h1{margin:6px 0 0;font:normal clamp(42px,4.8vw,76px)/1 Georgia;letter-spacing:-.05em}p{color:#f3eee4;margin:10px 0;line-height:1.6}
+button,select{font:inherit;color:inherit;border:0;border-radius:30px;background:none;cursor:pointer;padding:10px 16px;white-space:nowrap}
+button:hover,select:hover{background:#ffffff1f}button.on,#tour{background:#f8d49d;color:#18232b}button:focus-visible,select:focus-visible{outline:2px solid orange}
+.glass{background:#061724cc;border:1px solid #ffffff27;border-radius:32px;padding:5px;backdrop-filter:blur(15px);display:flex;align-items:center;gap:3px;box-shadow:0 8px 25px #00101e35}
+aside{top:5vh;right:4vw}footer{bottom:4vh;left:50%;transform:translateX(-50%);white-space:nowrap}select{padding-right:5px;max-width:204px}option{background:#0e2433}
+nav{right:4vw;bottom:4vh;flex-direction:column}nav button,#show{font:22px Arial;width:42px;height:42px;justify-content:center;padding:0}#show{right:3vw;bottom:3vh;display:none;opacity:.35}
+#info{left:4vw;bottom:4vh;color:#becfda;padding-left:0}
+dialog{color:#f2eee1;background:#0b2131;max-width:min(460px,92vw);border:1px solid #46606b;border-radius:18px;padding:24px;user-select:text}a{color:#f4c68a}dialog::backdrop{background:#001124ab}body.clean :is(header,aside,footer,nav,#info){display:none}body.clean #show{display:flex}
+#wait{position:fixed;top:47%;width:100%;text-align:center}
+@media(max-width:760px){header{top:22px;left:20px}h1{font-size:38px}header p{display:none}small{font-size:8px;letter-spacing:2px}aside{top:24px;right:12px}button,select{padding:9px;font-size:13px}nav{bottom:88px;right:12px;flex-direction:row}footer{bottom:21px}#info{bottom:95px}nav button{width:33px;height:33px}select{max-width:117px}}
+@media(max-height:500px){header p,#info{display:none}h1{font-size:40px}nav{bottom:12px}nav button{width:31px;height:31px}}
+#credit{position:fixed;bottom:6px;right:12px;font:10px Arial;color:#a1bbc7;text-decoration:none}body.clean #credit{display:none}
+
+#weather{position:fixed;right:4vw;top:calc(5vh + 65px);z-index:4;display:grid;justify-items:end;gap:9px}
+body.clean #weather,#climate[hidden]{display:none}
+#forecast{padding:10px 16px;gap:10px;min-height:42px;font-size:13px}
+#forecast time{font:600 15px Arial;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+#forecast svg{color:#ffda9a}
+#forecast b{color:#fed49c;font-size:16px;transition:transform .25s}
+#forecast[aria-expanded=true] b{transform:rotate(180deg)}
+#summary{border-left:1px solid #ffffff44;padding-left:10px}
+#climate{width:min(308px,93vw);border-radius:22px;background:#091b29eb;display:grid;gap:14px;padding:17px 18px;max-height:calc(90vh - 180px);overflow:auto}
+#climate label,#climate .line{display:flex;align-items:center;justify-content:space-between;gap:7px}
+#climate output{color:#ffda9a;font-variant-numeric:tabular-nums}
+#climate button,#climate select{font-size:13px;padding:6px 10px;background:#ffffff13}
+#climate .choices{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}#climate .choices button:first-child{grid-row:1/3;border-radius:18px}#climate button{transition:background .18s,color .18s}
+#climate button.on{background:#ffda9a;color:#152735}
+#climate input{width:100%;margin:0;cursor:pointer;accent-color:#ffda9a}
+#climate select{max-width:130px}
+#climate .rule{border-top:1px solid #ffffff25;padding-top:12px}
+#climate .fine{color:#bed3df;font-size:12px}
+@media(max-width:760px){#weather{right:12px;top:79px}#forecast{padding:8px 13px;gap:7px}#climate{max-height:calc(100dvh - 200px)}}
+@media(max-height:500px){#weather{top:78px;right:12px}#climate{max-height:calc(100dvh - 132px)}}
+#life,#person,#trackingDot{position:fixed;z-index:3}
+body.clean :is(#life,#person,#trackingDot),body :is(#life,#person,#townPanel,#dayList,#trackingDot)[hidden]{display:none}
+#life{left:4vw;top:calc(5vh + clamp(42px,4.8vw,76px) + 68px)}
+#peopleCount{font-size:13px;gap:10px;padding:10px 15px}
+#peopleCount .chev{color:#ffda9a}
+#person,#townPanel{background:#081d2dec;border-radius:21px;padding:15px 17px;display:grid;gap:9px;width:min(290px,91vw);box-shadow:0 10px 38px #071d2744}
+body:has(#townPanel:not([hidden])) #person{display:none}
+@media(max-width:760px),(max-height:540px){body:has(#climate:not([hidden])) #person{display:none}}
+#townPanel{margin-top:7px;max-height:52vh;overflow:auto}
+#person{left:4vw;bottom:calc(4vh + 68px);font-size:14px;gap:6px;max-height:60vh;overflow:auto}
+#person .badge{font:12px Arial;color:#ffc982;font-variant-numeric:tabular-nums}
+#person b{margin-right:auto;margin-left:9px}
+#where,#overview,#dayList{font-size:12px;color:#adc6d2}
+#life .row,#person .row{display:flex;align-items:center;justify-content:space-between}
+#townPanel strong,#action{color:#ffdaa1}
+#townPanel .dismiss,#person .dismiss{padding:0;width:24px;height:24px;font-size:20px;background:#ffffff10}
+#findPerson{border-radius:12px;border:1px solid #ffffff25;background:#ffffff0d;width:100%;padding:9px 12px;font:inherit;color:white}
+#findPerson::placeholder{color:#a2b7bc}
+#citizens{overflow:auto;max-height:25vh;min-height:64px;scrollbar-width:thin}
+#citizens button{display:block;text-align:left;font-size:13px;padding:6px 9px;width:100%;border-radius:10px}
+#citizens span{display:block;color:#b8cdd6;font-size:12px}
+#trackActions{padding-top:7px;border-top:1px solid #ffffff20;margin-top:5px}
+#trackActions button{padding:6px 12px;font-size:13px}
+#routine{background:#ffffff14}
+#dayList div{padding:2px 1px}
+#dayList .active{color:#ffda9a}
+#trackingDot{width:10px;height:10px;pointer-events:none;background:#ffcf7d;border-radius:50%;border:2px solid #fff;transform:translate(-50%,-50%);box-shadow:0 1px 4px #0008,0 0 0 5px #ffb45a35}
+@media(max-width:760px){#life{left:14px;top:84px}#peopleCount{font-size:12px;gap:5px;padding:7px 10px}#person{bottom:143px;left:14px;max-height:37vh;font-size:13px;gap:3px;padding:10px 14px;width:247px}#townPanel{max-height:52dvh}#life #liveCount{max-width:105px}#life .chev{display:none}}
+@media(max-width:380px){#life{top:122px}}
+@media(max-height:540px){#life{top:72px}#townPanel{max-height:calc(100vh - 126px)}#person{bottom:78px;left:10px;padding:8px 12px;gap:3px;font-size:12px;width:223px}}
+@alarm.css
+</style>
+@alarm.in
+<a id="credit" target="_blank" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+<div id="wait">กำลังสร้างเกาะภูเก็ต…</div>
+<header><small>TINY ISLAND　 /　 11</small><h1>Phuket</h1><p>เกาะภูเก็ต　·　ทะเลอันดามัน</p></header>
+<aside class="glass"><button>กลางวัน</button><button class="on">เย็น</button><button>กลางคืน</button></aside>
+<section id="weather">
+<button class="glass" id="forecast" aria-controls="climate" aria-expanded="false" aria-label="ตั้งค่าเวลาและสภาพอากาศ"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><path d="M3 15h13a3.5 3.5 0 1 0-3.39-4.4M2 11h6a3 3 0 1 0-3-3M5 19h7a2.25 2.25 0 1 1-2.25 2.25" transform="translate(1 -2)"/></svg><time id="watch"></time><span id="summary"></span><b>⌄</b></button>
+<div id="climate" class="glass" hidden>
+<div class="line"><label for="hour">เวลาในฉาก</label><button id="playDay">พักเวลา</button><select id="rate" aria-label="ระยะเวลาต่อหนึ่งวัน"><option value="90">90 วินาที</option><option value="360" selected>6 นาที</option><option value="1440">24 นาที</option></select></div>
+<input id="hour" aria-label="เวลาในฉาก" type="range" min="0" max="1439" step="1">
+<div class="line rule"><span>สภาพอากาศ</span><output id="precip"></output></div>
+<div class="choices" id="conditions"><button data-id="0" class="on">อัตโนมัติ</button><button data-id="1">ฟ้าใส</button><button data-id="2">เมฆมาก</button><button data-id="3">ฝนตก</button><button data-id="4">ฝนหนัก</button></div>
+<label for="breeze" class="rule">แรงลม <output id="windSpeed"></output></label>
+<input id="breeze" type="range" min="0" max="16" step=".5" value="4">
+<label for="bearing">พัดจาก <select id="bearing"><option value="0">เหนือ</option><option value="45">ตะวันออกเฉียงเหนือ</option><option value="90">ตะวันออก</option><option value="135">ตะวันออกเฉียงใต้</option><option value="180">ใต้</option><option value="225" selected>ตะวันตกเฉียงใต้</option><option value="270">ตะวันตก</option><option value="315">ตะวันตกเฉียงเหนือ</option></select></label>
+<div class="line"><span class="fine">จำลองอากาศในเกาะ</span><button id="windAuto" class="on">ลมอัตโนมัติ</button></div>
+</div></section>
+<section id="life" hidden>
+<button class="glass" id="peopleCount" aria-label="ดูชีวิตชาวเมือง" aria-expanded="false"><svg width="19" height="19" viewBox="0 0 24 24" stroke="#ffda9a" fill="none" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="7" r="3.3"/><path d="M2 20v-2a7 6 0 0 1 14 0v2M16 4a3.2 3.2 0 0 1 0 6.2M18 13a6 6 0 0 1 4 6"/></svg><span id="liveCount"></span><span class="chev">⌄</span></button>
+<div class="glass" id="townPanel" hidden>
+<div class="row"><strong>ชีวิตในเมืองเก่า</strong><button class="dismiss" id="dismissList" title="ปิด">×</button></div>
+<div id="overview"></div>
+<label for="findPerson">เลือกคนที่อยากติดตาม</label>
+<input id="findPerson" type="search" placeholder="ค้นชื่อ อาชีพ หรือถนน">
+<div id="citizens"></div>
+</div>
+</section>
+<section class="glass" id="person" hidden>
+<div class="row"><span class="badge" id="personNo"></span><b id="personName"></b><button class="dismiss" id="leave" title="เลิกติดตาม">×</button></div>
+<div class="lineText" id="action"></div>
+<div class="lineText" id="where"></div>
+<div class="row" id="trackActions"><button id="routine">กิจวัตร</button><button id="someone" class="on">ตามคนถัดไป ›</button></div>
+<div id="dayList" hidden></div>
+</section>
+<div id="trackingDot" hidden></div>
+<footer class="glass"><button id="tour">▶　พาชม</button><select id="place" aria-label="เลือกมุมกล้อง"></select><button id="home">ทั้งเกาะ ↺</button></footer>
+<nav class="glass"><button id="lens" class="on" title="ระยะชัดลึก">◉</button><button id="plus" title="ซูมเข้า">+</button><button id="minus" title="ซูมออก">−</button><button id="hide" title="ซ่อนเมนู (H)">⛶</button></nav>
+<button id="info">ⓘ　วิธีเล่น</button><button id="show" class="glass" title="แสดงเมนู">☰</button>
+<dialog><strong>Tiny Island　/　ภูเก็ต</strong><p>ลากเพื่อหมุน · เลื่อนล้อหรือจีบสองนิ้วเพื่อซูม · ลากด้วยปุ่มขวาหรือสองนิ้วเพื่อเลื่อนแผนที่ · ปุ่ม ◉ เปิดปิดระยะชัดลึก · กด H เพื่อซ่อนเมนู</p><p>ในเมืองเก่า กดตัวคนหรือปุ่มจำนวนคนเพื่อเลือกติดตาม ดูกิจวัตร หรือค้นหาชื่อ กด × เพื่อกลับ กิจวัตรและบุคคลทั้งหมดเป็นเรื่องสมมติ</p><p>กดแถบเวลาเพื่อปรับอากาศ ลม และเวลาต่อหนึ่งวัน เลื่อนเวลาเองหรือกดปุ่มช่วงเวลาเพื่อพักนาฬิกา กดเดินเวลาเพื่อเริ่มใหม่ ระบบนี้จำลองสภาพอากาศและเส้นทางการบินเพื่อชมฉากเท่านั้น</p><p>แนวและชื่อถนนอิง OpenStreetMap เลนที่ไม่มีข้อมูลใช้ค่าประมาณ เครื่องหมาย ไฟ รถ เรือและป้ายร้านเป็นภาพจำลอง พระใหญ่ ลานยอดเขา ประภาคาร ท่าเรือ และอาคารสนามบินเป็นแบบจำลองเชิงศิลป์ ปรับขนาดเพื่อให้เห็นจากมุมสูง</p><p>ขยายความสูงภูเขาประมาณ 5 เท่า อาคาร พืชพรรณ เรือ แสงไฟ และความลึกทะเลเป็นภาพจำลอง</p>
+<p>วัสดุพื้นผิว <a href="https://polyhaven.com/license" target="_blank">Poly Haven · CC0</a> · คลื่นดัดแปลงจาก Sainam / Similan</p><p>Contains modified Copernicus Sentinel data (2025) · <a href="https://registry.opendata.aws/sentinel-2-l2a-cogs/" target="_blank">Sentinel-2 L2A</a></p><p>ถนน © <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a> · ODbL · Geofabrik<br>อาคาร <a href="https://github.com/microsoft/GlobalMLBuildingFootprints" target="_blank">Microsoft Global ML Building Footprints</a> · <a href="https://cdla.dev/permissive-2-0/" target="_blank">CDLA Permissive 2.0</a></p><p><a href="https://registry.opendata.aws/terrain-tiles/" target="_blank">Mapzen Terrain Tiles</a> · SRTM and GMTED2010 courtesy of the U.S. Geological Survey · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank">Attribution</a><br>
+Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium · <a href="https://doi.org/10.5281/zenodo.7254221" target="_blank">ESA WorldCover 2021 v200</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a></p><form method="dialog"><button class="on">กลับไปดูเกาะ</button></form></dialog>
+<script type="module">
+const waiting=document.querySelector('#wait')
+const failed=()=>{waiting.textContent='เปิดเกมไม่สำเร็จ ลองโหลดใหม่ด้วย Chrome ที่เปิด WebGL';waiting.hidden=false}
+window.addEventListener('error',failed,{once:true})
+window.addEventListener('unhandledrejection',failed,{once:true})
+const resources=@resources
+const files=@bins
+const binary={}
+async function readBuffer(name){
+ const url=resources[name]
+ if(url.startsWith('data:'))return Uint8Array.from(atob(url.slice(url.indexOf(',')+1)),c=>c.charCodeAt(0))
+ const response=await fetch(url)
+ if(!response.ok)throw Error(name)
+ return new Uint8Array(await response.arrayBuffer())
+}
+const T=await import(resources['three.js'])
+const surfaces=@scans.map(name=>resources[name])
+const plan=@plan.json
+const [maps]=await Promise.all([
+ Promise.all(@maps.map(name=>new T.TextureLoader().loadAsync(resources[name]))),
+ ...files.map(async name=>{binary[name]=await readBuffer(name)})
+])
+const roadData=binary['lanes.bin']
+const blockData=binary['setbacks.bin']
+const height=new Int16Array(binary['elev.bin'].buffer)
+waiting.textContent='กำลังเปิดเมือง 3 มิติ…'
+@scene.js
+</script></html>

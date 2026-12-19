@@ -1,0 +1,164 @@
+#outbreakLaunch,#alarm{position:fixed;z-index:4}
+#outbreakLaunch{bottom:calc(4vh + 67px);left:4vw;padding:7px 16px 7px 12px;gap:8px;font-weight:600}
+#outbreakLaunch span{font:22px Arial;color:#ff886e}
+#outbreakLaunch:hover,#watchTools button:hover,#pace:hover,#restart:hover{background:#293642}
+#alarm{inset:0;pointer-events:none;--pad:clamp(18px,3vw,48px);--signal:#ff7157;--mint:#6fe0bb;--dim:#bec9ce;color:#faf5eb}
+body.clean :is(#outbreakLaunch,#alarm),#alarm[hidden],body.emergency :is(header,footer,aside,#weather,#info,#life,#person,#trackingDot,#outbreakLaunch),body:has(#person:not([hidden])) #outbreakLaunch{display:none}
+.alertpane{pointer-events:auto;background:linear-gradient(141deg,#111c24f5,#081219e6);border:1px solid #d9eff32e;box-shadow:0 8px 22px #030e1c38;backdrop-filter:blur(13px);border-radius:16px}
+.situation{position:absolute;top:var(--pad);left:var(--pad);width:278px;padding:18px 19px 14px}
+.dispatch,.placeLabel,.mapLegend,.population,#watchTools,.playback,.camSwitch{display:flex;align-items:center;justify-content:space-between}
+.dispatch b,.mapLegend b{letter-spacing:2.5px;font:bold 12px/1.2 Arial;color:var(--signal)}
+.dispatch b{display:flex;align-items:center;gap:9px;letter-spacing:2.5px}
+.dispatch i{background:currentColor;width:8px;height:8px;border-radius:50%;box-shadow:0 0 10px currentColor}
+.dispatch time{font:600 16px Consolas,monospace;color:#f9efe3}
+.placeLabel{margin:10px 0 15px}
+#epicenter{font-size:17px;max-width:144px;font-weight:700;padding:3px 1px;margin-left:-2px;border-radius:6px}
+.placeLabel span,.population,.mapLegend span,#dispatchText{font-size:12px;color:var(--dim)}
+.population>div{width:33%}
+.population div+div{border-left:1px solid #ffffff24;padding-left:13px}
+.population strong{display:block;font:600 26px/1.15 Consolas,monospace;color:#fff4de}
+#infected{color:var(--signal)}
+#rescued,.mapLegend span{color:var(--mint)}
+.ratio{background:#eedbb5;border-radius:5px;height:5px;display:flex;justify-content:space-between;overflow:hidden;margin:12px 0}
+.ratio div{background:var(--signal)}
+#safeline{background:var(--mint)}
+#dispatchText{line-height:1.5}
+#watchTools{position:absolute;top:var(--pad);right:var(--pad);gap:12px}
+.camSwitch,.playback{padding:5px;gap:3px}
+.camSwitch button,.playback button,#backToCity{border-radius:11px;padding:8px 14px}
+.camSwitch button.active,#watchTools button.active:hover{background:#e2ecef26;color:#fff}
+#backToCity{padding:12px 16px}
+.tracker{position:absolute;bottom:var(--pad);left:var(--pad);width:254px;padding:12px}
+.mapLegend{padding:0 3px 8px}
+.mapLegend b{font-size:10px;color:#b1c2cc;letter-spacing:2px}
+#dispatchMap{display:block;position:static;width:100%;height:auto;touch-action:none;cursor:crosshair;border-radius:8px}
+.playback{position:absolute;left:50%;transform:translateX(-50%);bottom:var(--pad)}
+#outbreakPlay{background:var(--signal);color:#1e1210;min-width:125px;font-weight:700;padding:10px 19px}
+#outbreakPlay:hover{background:#ff967e}
+#pace{font:600 16px Consolas,monospace;min-width:65px}
+#restart{font:26px Arial;padding:5px 12px}
+body.emergency nav{z-index:5;right:var(--pad,3vw);bottom:4vh}
+@media(max-width:900px),(max-height:620px){
+ #alarm{--pad:12px}
+ .situation{width:216px;padding:10px 12px}
+ .placeLabel{margin:5px 0 8px}
+ .placeLabel span{font-size:10px}
+ #epicenter{font-size:14px;max-width:103px}
+ .population strong{font-size:20px}
+ .ratio{margin:7px 0}
+ .population div+div{padding-left:9px}
+ .population,#dispatchText{font-size:11px}
+ .tracker{width:184px;padding:7px;bottom:78px}
+ .mapLegend{padding:0 1px 4px}
+ #watchTools{align-items:flex-end;flex-direction:column-reverse;gap:6px}
+ .camSwitch{flex-direction:column}
+ .camSwitch button{padding:6px 9px;width:100%}
+ #backToCity{padding:7px 10px}
+ body.emergency nav{bottom:78px;right:12px;flex-direction:column}
+ #outbreakLaunch{bottom:145px;left:14px;font-size:12px;padding:6px 10px}
+}
+@media(max-width:480px),(max-height:500px){
+ .tracker{width:155px}
+ #backToCity span{display:none}
+ #backToCity{font-size:20px;padding:4px 13px}
+ .dispatch b{font-size:10px}
+ .mapLegend span{font-size:10px}
+}
+@media(max-height:500px){
+ .tracker{bottom:10px;width:151px}
+ .mapLegend{display:none}
+ body.emergency nav{flex-direction:row;bottom:10px}
+ #outbreakLaunch{bottom:64px}
+}
+
+
+#islandOverlay{inset:0;width:100%;height:100%;pointer-events:none}
+#alarm .tracker{width:min(188px,23vh);padding:10px}
+#alarm .situation{width:284px}
+#alarm .dispatch b{font:700 11px Arial;letter-spacing:1.55px}
+#dispatchText,#airCount,#report{font-size:13px;line-height:1.65}
+#airCount{color:var(--mint)}
+.localTitle{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #ffffff21;margin:10px 0 0;padding-top:6px;color:var(--dim);font-size:13px}
+#sector{font-size:15px;color:#fff;font-weight:bold;padding:3px 2px;max-width:159px;border-radius:5px}
+#report{color:#ffd29d}
+#reinforce{margin-top:10px;width:100%;background:#17403e;border:1px solid #64daba66;color:#acffe2;padding:7px;border-radius:9px}
+#reinforce:hover{background:#266058}
+#reinforce:disabled{background:#ffffff0a;border-color:#ffffff14;color:#adc0c3;cursor:default}
+#alarm.overview .tracker{display:none}
+@media(max-width:900px),(max-height:680px){
+ #alarm .situation{width:218px}
+ #alarm .dispatch b{font-size:10px;letter-spacing:.8px}
+ #dispatchText,#airCount,#report,.localTitle{font-size:11px}
+ #sector{font-size:13px}
+ #alarm .tracker{width:132px;padding:6px}
+ .mapLegend span{font-size:9px}
+ .mapLegend b{font-size:8px}
+ #reinforce{margin-top:5px;padding:4px}
+ .localTitle{margin-top:5px;padding-top:4px}
+}
+@media(max-width:600px){
+ #watchTools{gap:4px}
+ #alarm.overview .localTitle{margin-top:4px}
+ #alarm.overview .situation{width:201px}
+ #alarm .tracker{width:119px}
+ #alarm .mapLegend b{display:none}
+}
+@media(max-height:600px){#alarm .tracker{display:none}}
+
+
+.population strong{font-size:23px;letter-spacing:-.4px}
+@media(max-width:900px),(max-height:680px){
+ .population strong{font-size:17px}
+ .population div+div{padding-left:6px}
+}
+@media(max-width:600px){
+ #alarm.overview .situation{width:calc(100% - 105px);max-width:300px;padding:9px 11px}
+ #alarm .dispatch b{font-size:9px;letter-spacing:.6px}
+ #alarm.overview #dispatchText,#alarm.overview #airCount{font-size:10px;display:inline-block}
+ #alarm.overview .placeLabel{margin:3px 0}
+ #alarm.overview .population strong{font-size:17px}
+ #alarm.overview .population{font-size:10px}
+ #alarm.overview .ratio{margin:3px 0}
+ #alarm.overview .localTitle{padding-top:0;margin-top:1px}
+ #alarm.overview #report{line-height:1.25;font-size:10px}
+ #alarm.overview #reinforce{margin-top:4px;padding:3px}
+ #alarm.overview~nav{bottom:83px;right:6px}
+ #alarm.overview~nav button{width:29px;height:29px}
+}
+
+
+#chapter{font-size:12px;color:#ffd99b;line-height:1.5;margin-top:6px}
+#audioToggle{font-size:12px;min-width:78px;color:#94f2d1;padding-inline:7px}
+#audioToggle[aria-pressed=false]{color:#c1cacf}
+@media(max-width:630px){
+ #chapter{font-size:10px;margin-top:3px}
+ #alarm #audioToggle{min-width:61px;padding-inline:3px;font-size:11px}
+ #alarm #outbreakPlay{min-width:94px;padding-inline:9px}
+ #alarm #pace{min-width:46px;padding-inline:6px}
+ #alarm .playback{gap:1px}
+}
+@media(max-height:795px){#alarm .tracker{width:118px;padding:5px}#alarm .mapLegend span{display:none}}
+#evacText{font-size:12px;color:#f5d09c;line-height:1.7;min-height:20px}
+#airCount{font-weight:600}
+@media(max-width:1050px){.camSwitch button{padding:7px 9px}}
+@media(max-width:900px),(max-height:680px){
+ #evacText{font-size:10px;min-height:13px}
+ .camSwitch button{padding:5px 8px}
+}
+#alarm .population{display:grid;grid-template-columns:1fr 1.1fr 1fr}
+#alarm .population div{width:auto}
+#alarm .population strong{font-size:18px;font-variant-numeric:tabular-nums}
+#alarm .population div+div{padding-left:6px}
+#alarm .camSwitch button{padding-inline:10px}
+@media(max-width:1120px){
+ #alarm .camSwitch button{padding-inline:6px}
+ #backToCity span{display:none}
+}
+@media(max-width:900px),(max-height:680px){
+ #alarm .population strong{font-size:15px}
+ #alarm .population div+div{padding-left:3px}
+ #alarm .camSwitch button{padding:4px 7px}
+ #alarm #dispatchText{font-size:10px}
+}
+@media(max-height:740px){#alarm .tracker{width:123px;padding:6px}#alarm .mapLegend span{display:none}}
+@media(max-height:515px){#watchTools .camSwitch{display:grid;grid-template-columns:repeat(2,auto)}}

@@ -1,0 +1,35 @@
+<button id="outbreakLaunch" class="glass"><span>☣</span> จำลองซอมบี้</button>
+<section id="alarm" hidden>
+ <canvas id="islandOverlay"></canvas>
+ <div class="situation alertpane">
+  <div class="dispatch"><b><i></i> PHUKET  /  OUTBREAK</b><time id="elapsed">00:00</time></div>
+  <div id="chapter"></div>
+  <div class="placeLabel"><select id="epicenter" aria-label="จุดเริ่มระบาด"></select><span>จุดเริ่มระบาด</span></div>
+  <div class="population">
+   <div><strong id="infected">0</strong>ซอมบี้</div>
+   <div><strong id="remaining">131,072</strong>ในพื้นที่</div>
+   <div><strong id="rescued">0</strong>หนีรอด</div>
+  </div>
+  <div class="ratio"><div id="redline"></div><div id="safeline"></div></div>
+  <div id="dispatchText"></div>
+  <div id="airCount"></div><div id="evacText"></div>
+  <div class="localTitle"><span>จุดเฝ้าดู</span><select id="sector" aria-label="ไปยังพื้นที่"></select></div>
+  <div id="report"></div>
+  <button id="reinforce"></button>
+ </div>
+ <div id="watchTools">
+  <div class="camSwitch alertpane">
+   <button id="islandCam">ทั้งเกาะ</button><button id="districtCam">ด่าน</button><button id="hordeCam">ฝูง</button><button id="ruinsCam">มุมสูง</button><button id="jamCam">รถติด</button><button id="roofCam">ดาดฟ้า</button><button id="heliCam">ฮอ</button><button id="boatCam">เรือ</button><button id="liveCam">ตามเหตุ</button>
+  </div>
+  <button class="alertpane" id="backToCity" aria-label="ออกจากโหมดซอมบี้">× <span>กลับเมืองปกติ</span></button>
+ </div>
+ <div class="tracker alertpane">
+  <div class="mapLegend"><b>PHUKET</b><span>แตะเพื่อย้ายจุด</span></div>
+  <canvas id="dispatchMap" width="336" height="466" aria-label="แผนที่เหตุการณ์ทั้งเกาะ คลิกเพื่อย้ายกล้อง"></canvas>
+ </div>
+ <div class="playback alertpane">
+  <button id="outbreakPlay"></button><button id="pace">1×</button>
+  <button id="audioToggle" aria-label="เปิดหรือปิดเสียงสามมิติ"></button>
+  <button id="restart" title="เริ่มรอบใหม่" aria-label="เริ่มรอบใหม่">↻</button>
+ </div>
+</section>

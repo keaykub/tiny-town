@@ -1,5 +1,7 @@
 # Tiny Town 🏘️
 
+**EP73 · Tiny Phuket** [เล่นเกมและสร้างพรอมต์](https://keaykub.dev/club/r/phuket) · [ติดตั้งสกิล tiny-phuket](kits/phuket/README.md#ติดตั้ง-skill-สำหรับ-ep73)
+
 **พิมพ์ชื่อย่าน วางผัง แล้วดูเมืองจิ๋วมีชีวิตบนเว็บ**
 
 An open-source skill for building animated Three.js dioramas from a sketch or local GeoJSON. Made by [keaykub.dev](https://keaykub.dev) after [EP72](https://www.instagram.com/reel/DhFN6zxCasi/).

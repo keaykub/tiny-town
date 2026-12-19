@@ -4,7 +4,26 @@ import { fileURLToPath } from 'node:url'
 import { createHash } from 'node:crypto'
 
 const root = dirname(fileURLToPath(import.meta.url))
-const [kind, output] = process.argv.slice(2)
+const [kind, output, ...args] = process.argv.slice(2)
+const zones = JSON.parse(readFileSync(join(root, 'src', 'fronts.json'), 'utf8'))[0].map(row => row[0])
+if (kind === 'zones' && !output) {
+  console.log(zones.join('\n'))
+  process.exit(0)
+}
+const scenario = { zone: null, speed: 1, tour: false }
+while (args.length) {
+  const flag = args.shift()
+  if (flag === '--tour') scenario.tour = true
+  else if (flag === '--zone') {
+    scenario.zone = zones.indexOf(args.shift())
+    if (scenario.zone < 0) throw Error('Unknown district. Run node build.mjs zones')
+  } else if (flag === '--speed') {
+    scenario.speed = Number(args.shift())
+    if (![0.5, 1, 2, 4, 8].includes(scenario.speed)) throw Error('Speed must be 0.5, 1, 2, 4 or 8')
+  } else throw Error('Unknown option ' + flag)
+}
+if (scenario.tour && scenario.zone !== null) throw Error('Choose either --tour or --zone')
+if (scenario.zone === null && scenario.speed !== 1) throw Error('Use --speed with --zone')
 if (!output || !['web', 'offline'].includes(kind) || (kind === 'offline' && extname(output) !== '.html')) {
   throw Error('Usage: node build.mjs web <folder> | node build.mjs offline <file.html>')
 }
@@ -29,8 +48,8 @@ for (const name of ['three.js', ...images, ...surfaces, ...binaries]) {
     links[name] = './' + name + '?v=' + hash
   }
 }
-const tags = {resources: JSON.stringify(links), scans: JSON.stringify(surfaces), maps: JSON.stringify(images), bins: JSON.stringify(binaries)}
-const expand = text => text.replace(/@(resources|maps|scans|bins|[\w-]+\.(?:js|json|css|in))\b/g, (_, key) => {
+const tags = {scenario: JSON.stringify(scenario), resources: JSON.stringify(links), scans: JSON.stringify(surfaces), maps: JSON.stringify(images), bins: JSON.stringify(binaries)}
+const expand = text => text.replace(/@(scenario|resources|maps|scans|bins|[\w-]+\.(?:js|json|css|in))\b/g, (_, key) => {
   if (key in tags) return tags[key]
   if (key.endsWith('.json')) return JSON.stringify(JSON.parse(source(key))).replaceAll('<','\\u003c')
   return expand(source(key))

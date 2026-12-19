@@ -705,7 +705,13 @@ function frame(){
  else townUI.show(x,z,d,t)
 }
 $('#wait').hidden=true
+const preset=@scenario
+if(preset.zone!==null){
+ $('#epicenter').value=String(preset.zone)
+ outbreak.speed=preset.speed
+}
 if(location.search.includes('outbreak'))alarm.enter()
-else if(location.search.includes('tour'))toggleTour()
+else if(location.search.includes('tour')||preset.tour)toggleTour()
+else if(preset.zone!==null)alarm.enter()
 if(location.search.includes('clean'))$('#hide').click()
 renderer.setAnimationLoop(frame)

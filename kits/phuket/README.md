@@ -6,6 +6,38 @@
 
 ![ฝูงซอมบี้กำลังมาถึงด่านกลางเมืองเก่า](preview.jpg)
 
+## ติดตั้ง Skill สำหรับ EP73
+
+ใช้ Node.js 20 ขึ้นไป เลือกคำสั่งตามเครื่องมือแล้วรันในโฟลเดอร์โปรเจกต์
+
+**Codex**
+
+```sh
+npx skills add https://github.com/keaykub/tiny-town/tree/main/kits/phuket --skill tiny-phuket -a codex
+```
+
+**Claude Code**
+
+```sh
+npx skills add https://github.com/keaykub/tiny-town/tree/main/kits/phuket --skill tiny-phuket -a claude-code
+```
+
+เปิดแชตใหม่แล้วเรียก `$tiny-phuket` ใน Codex หรือ `/tiny-phuket` ใน Claude Code ตามด้วยโจทย์ของคุณ
+
+> $tiny-phuket สร้างเกมภูเก็ตแบบออฟไลน์ เริ่มที่ป่าตอง ความเร็ว 2× รอให้กดเริ่มระบาด แล้วลองเปลี่ยนกล้องดูทั้งเกาะ
+
+[เลือกย่านและคัดลอกพรอมต์บน keaykub.dev](https://keaykub.dev/club/r/phuket) · [คำแนะนำสำหรับ AI](SKILL.md)
+
+ถ้าโหลดทั้ง repo ใช้คำสั่งเหล่านี้จากโฟลเดอร์หลักได้เลย
+
+```sh
+node kits/phuket/build.mjs zones
+node kits/phuket/build.mjs offline patong.html --zone "ป่าตอง" --speed 2
+node kits/phuket/build.mjs offline tour.html --tour
+```
+
+เลือกชื่อจาก 32 ย่านตามผลคำสั่งแรก ความเร็วเลือกได้ 0.5, 1, 2, 4 หรือ 8 เท่า ใช้ `--tour` แยกจาก `--zone` เพื่อเริ่มพาชมเกาะแบบสงบ
+
 ## ลองจำลองคน 30 คน
 
 เริ่มจากถนนเส้นเดียวแบบที่เล่าในคลิป ติดตั้ง Node.js 20 ขึ้นไป แล้วกด **Code → Download ZIP** ที่[หน้าแรกของ Tiny Town](https://github.com/keaykub/tiny-town) แตกไฟล์และเปิดเทอร์มินัลในโฟลเดอร์ที่มี `kits` กับ `scripts` อยู่คู่กัน
@@ -72,4 +104,4 @@ python -m http.server 8080 --bind 127.0.0.1 --directory dist
 
 ## เครดิต
 
-โค้ดของโปรเจกต์อยู่ภายใต้ [MIT](../../LICENSE) ส่วน Three.js และข้อมูลประกอบใช้เงื่อนไขของแต่ละแหล่ง ดู [รายการที่มาและการดัดแปลง](CREDITS.md) และ [Three.js MIT](three-LICENSE.txt)
+โค้ดของโปรเจกต์อยู่ภายใต้ [MIT](LICENSE) ส่วน Three.js และข้อมูลประกอบใช้เงื่อนไขของแต่ละแหล่ง ดู [รายการที่มาและการดัดแปลง](CREDITS.md) และ [Three.js MIT](three-LICENSE.txt)

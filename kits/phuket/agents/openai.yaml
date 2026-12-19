@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tiny Phuket"
+  short_description: "Build a 3D Phuket tour or zombie evacuation game"
+  default_prompt: "Use $tiny-phuket to build a playable offline Phuket evacuation game starting in Old Town."
